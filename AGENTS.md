@@ -98,6 +98,23 @@ Switching from Plan mode to Act mode is NOT a go-ahead. Do NOT treat "the user a
 
 After a Plan -> Act switch, stop and wait. Do not run commands, edit files, commit, push, or otherwise start doing anything until the user sends an explicit instruction telling you what to do (for example: "go ahead", "do it", "make that change"). If it is unclear what they want next, ask a short question instead of acting.
 
+## Animated GIFs: use the `images-to-gif` skill
+
+**Applies to:** any task that produces an animated GIF (`*.gif`) from static images.
+
+When you need an animated GIF, use the global Cline skill `images-to-gif` (`~/.cline/skills/images-to-gif/SKILL.md`) instead of improvising ffmpeg flags. It carries the palette-optimized two-pass recipe, the concat-list gotchas (repeat the last file, all inputs the same size, `-loop 0`) and a tested helper script:
+
+```bash
+~/.cline/skills/images-to-gif/scripts/images-to-gif.sh <out.gif> <seconds-per-image> <image> [image...]
+
+# e.g. 1.6s per screenshot
+~/.cline/skills/images-to-gif/scripts/images-to-gif.sh demo.gif 1.6 recent.png search.png file-view.png
+```
+
+The script reports the result's size, dimensions, frame count and duration — check those, and confirm the GIF actually animates on the page (two screenshots a few seconds apart, then `cmp` them).
+
+Where things go in this repo: hero images live in `projects/mainImg/` (a `.gif` is fine as the `mainImg` front matter value) and body images in `projects/img/<shortName>/`. Adding the `iphoneFrame` class puts an image in the fake phone bezel.
+
 ## Visual work: screenshot and look, every time
 
 **Applies to:** any change that affects layout, styling, color, or visible DOM (`*.scss`, `*.css`, `index.html`, element structure/copy in `main.ts`).
