@@ -130,3 +130,43 @@ npm run shot -- <url> <out.png> [width] [height]
 
 Then view the PNG (read the image file). Do NOT use Chrome's `--headless --screenshot --window-size=390,844` one-liner for phone widths: Chrome clamps the window to a 500 CSS px minimum on macOS, so the layout is 500 wide and the PNG is silently cropped. If the user's dev server is not running on 5173, start one with `npx vite --port 5174 --bypass-lock` and pass that URL to the script.
 
+## Publishing a project: the steps
+
+**Applies to:** adding a new entry to the `projects/` portfolio (`projects/_posts/`).
+
+1. Pick a `shortName` (kebab-case). It names the card art (`projects/card/<shortName>.jpg` + `<shortName>@2x.jpg`) and is referenced from front matter.
+2. Create `projects/_posts/YYYY-MM-DD-<shortName>.md` using today's date. That folder puts it in the `projects` category, `_config.yml` gives it `layout: project`, and the filename slug becomes the URL: `/projects/<filename-slug>/` (every existing post keeps these the same as `shortName`; note the URL always follows the filename, not the `title`). New posts sort to the top of `/projects/` automatically.
+3. Front matter — the layout needs `title`, `summary`, `mainImg`; the card list needs `shortName`; `colorName` picks the card accent:
+
+   ```yaml
+   ---
+   shortName: quick-open-file
+   title: Quick Open File
+   summary: Open a Dropbox Text File (PWA)   # one short line: card subtitle + hero h2
+   colorName: blue                           # green, blue, yellow, orange, red, purple, black
+   mainImg: quick-open-file/demo.gif         # relative to projects/mainImg/
+   technologies:
+     - title: TypeScript
+   links:
+   - title: Live App
+     url: https://www.simple.gy/quick-open-file/
+   useIphoneFrame: true                      # optional: wrap mainImg in the fake phone bezel
+   ---
+   ```
+
+   Other optional keys: `animation` (gif in `projects/animation/`, fades in over `mainImg`), `mainImgBgColor`, `invertedTitle`, `appStore`, `files` (gist links), `isPrivate`.
+4. Art: hero image in `projects/mainImg/` (a subfolder like `projects/mainImg/<shortName>/` is fine, and a `.gif` is fine for `mainImg`), card art in `projects/card/` at **400x170** and **800x340** (`@2x`), body screenshots in `projects/img/<shortName>/`. A missing file renders as a broken hero or a blank card, so check.
+5. Verify on the dev server (`bundle exec jekyll serve -w`, port 4000): the post should return 200, and screenshot both the post and `/projects` with `node scripts/shot.mjs <url> <out.png> 390 844` then look at them (hero, card, list position).
+6. Spellcheck.
+
+## Writing a project post: keep it brief
+
+**Applies to:** the body of `projects/_posts/*.md`.
+
+- The title and `summary` already sit in the hero — do not restate them as a heading. Open with 1-3 short first-person paragraphs.
+- Aim for ~40 lines total including front matter (existing posts run 27-85). Two or three `##` sections is plenty.
+- The shape that works: a couple of intro paragraphs, `## Features` (2-4 numbered points), `## Challenges` (one or two sentences naming the interesting problem), `## How Can I Get it?` (one paragraph with the live link).
+- NEVER paste the README in. Deep technical material (auth state machines, storage design, test layout, icon generation) belongs in the project's own repo, not the site post — name the challenge in a sentence or two and link out.
+- Keep `summary` to one short line; it is the card subtitle and the hero `h2`, and long ones wrap to three lines.
+- Put links in the `links:` front matter (rendered in the aside) and/or inline in the closing paragraph. Body images use `/projects/img/<shortName>/...`; adding the `iphoneFrame` class frames one in the phone bezel.
+
