@@ -129,10 +129,8 @@
           autohide: 1,
           rel: 0,
           wmode: 'transparent',
-          mute: 1,       // Browsers only allow autoplay when muted, and they check that when playback starts. Mute at creation instead of racing mute() against playVideo()
-          playsinline: 1,// Don't hijack into fullscreen on iOS
-          loop: 1,       // `loop` needs a single-video `playlist` to take effect
-          playlist: id
+          mute: 1,        // Browsers only allow autoplay when muted, and they check that when playback starts. Mute at creation instead of racing mute() against playVideo()
+          playsinline: 1  // Don't hijack into fullscreen on iOS
         },
         events: {
           'onReady': onReady,
