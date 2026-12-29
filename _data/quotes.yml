@@ -43,16 +43,16 @@
   year: 1980
   url: https://www.youtube.com/watch?v=0lvMgMrNDlg
 
-- text: We are going to start chewing up [processing] power to help us remove that barrier [between the human and the machine].
-  who: Steve Jobs
-  year: 1980
-  url: https://www.youtube.com/watch?v=0lvMgMrNDlg
+# - text: Start chewing up [processing] power to help us remove that barrier [between the human and the machine].
+#   who: Steve Jobs
+#   year: 1980
+#   url: https://www.youtube.com/watch?v=0lvMgMrNDlg
 
 - text: Simple is hard, and effortless takes lots of work. But those adjectives are the hallmarks of great design.
   who: Josh Clark, Tapworthy
 
 - text: >
-    It was a question: "Given what we're trying to do now, what is the simplest thing that could possibly work?"  
+    Given what we're trying to do now, what is the simplest thing that could possibly work?
   who: Bill Venners
   url: http://www.artima.com/intv/simplest3.html
   year: 2004
