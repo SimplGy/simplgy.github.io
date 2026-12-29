@@ -29,19 +29,19 @@
 - text: There is no problem so complicated that you can't find a very simple answer to it if you look at it right.
   who: Douglas Adams
 
-- text: I think there is profound and enduring beautify in simplicity, in clarity, in efficiency.
-  who: Jony Ive, IOS7 intro video
+- text: I think there is profound and enduring beauty in simplicity, in clarity, in efficiency.
+  who: Jony Ive, iOS 7 intro video
 
 - text: True simplicity is derived from so much more than just the absence of clutter and ornamentation. It's about bringing order to complexity.
-  who: Jony Ive, IOS7 intro video
+  who: Jony Ive, iOS 7 intro video
 
 - text: After innumerable failures I finally uncovered the principle for which I was searching, and I was astounded at its simplicity.
   who: Alexander Graham Bell
 
-- text: Man is a toolmaker. Man has the ability to make a tool to amplify his current abilities. And that's exactly what we're doing here.
-  who: Steve Jobs
-  year: 1980
-  url: https://www.youtube.com/watch?v=0lvMgMrNDlg
+# - text: Man is a toolmaker. Man has the ability to make a tool to amplify his current abilities. And that's exactly what we're doing here.
+#   who: Steve Jobs
+#   year: 1980
+#   url: https://www.youtube.com/watch?v=0lvMgMrNDlg
 
 # - text: Start chewing up [processing] power to help us remove that barrier [between the human and the machine].
 #   who: Steve Jobs
