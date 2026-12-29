@@ -215,8 +215,15 @@ a.link:visited:hover
 
 .quoteDisplay  
   color: white
-  text-align: left
-  min-height: 100px // to minimize layout shift
+  text-align: center
+  position: fixed
+  left: 0
+  right: 0
+  bottom: 0
+
+  .quote
+    max-width: 33em // aiming for readable line length
+    margin: 0 auto
 
   .who
     color: $light70

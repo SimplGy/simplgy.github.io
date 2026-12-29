@@ -225,8 +225,14 @@ a.link:visited:hover {
 
 .quoteDisplay {
   color: white;
-  text-align: left;
-  min-height: 100px; }
+  text-align: center;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0; }
+  .quoteDisplay .quote {
+    max-width: 33em;
+    margin: 0 auto; }
   .quoteDisplay .who {
     color: rgba(255, 255, 255, 0.7);
     border-top: 1px solid rgba(255, 255, 255, 0.2);
