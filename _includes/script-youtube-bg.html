@@ -43,7 +43,8 @@
         console.warn('No `'+ containerDomAttr +'` attribute set, using default');
         id = defaultId;
       }
-      rate = container.getAttribute(prefix + 'playback-rate');
+      // YouTube's API wants a number; the string straight out of the attribute is now silently ignored
+      rate = Number(container.getAttribute(prefix + 'playback-rate')) || null;
       return true;
     }
 
@@ -127,11 +128,16 @@
           modestbranding: 1,
           autohide: 1,
           rel: 0,
-          wmode: 'transparent'
+          wmode: 'transparent',
+          mute: 1,       // Browsers only allow autoplay when muted, and they check that when playback starts. Mute at creation instead of racing mute() against playVideo()
+          playsinline: 1,// Don't hijack into fullscreen on iOS
+          loop: 1,       // `loop` needs a single-video `playlist` to take effect
+          playlist: id
         },
         events: {
           'onReady': onReady,
-          'onStateChange': onStateChange
+          'onStateChange': onStateChange,
+          'onError': onError
         }
       });
       playerEl = document.getElementById(playerDomId);
@@ -176,7 +182,28 @@
       }
     }
     function onVideoEnd(){
-      player.seekTo(0); // Start it again
+      player.seekTo(0);       // Start it again
+      player.playVideo();     // seekTo alone leaves it paused on frame 0, which looks like a still
+    }
+
+    /*
+     https://developers.google.com/youtube/iframe_api_reference#onError
+       2 – bad video id or player parameter
+       5 – video can't be played in an HTML5 player
+     100 – video was removed or made private
+     101 – video owner doesn't allow embedded playback
+     150 – same as 101
+     When this fires, the video stays hidden and the container's CSS still image shows instead
+    */
+    function onError(e){
+      var reasons = {
+        2: '[2] bad video id or player parameter',
+        5: '[5] cannot be played in an HTML5 player',
+        100: '[100] the video was removed, or made private',
+        101: "[101] the owner doesn't allow embedded playback",
+        150: "[150] the owner doesn't allow embedded playback"
+      };
+      console.warn('script-youtube-bg: was not able to play `'+ id +'` ('+ (reasons[e.data] || 'unknown error') +', code '+ e.data +'), showing the still image instead');
     }
 
 
