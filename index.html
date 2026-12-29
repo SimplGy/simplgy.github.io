@@ -9,23 +9,19 @@ apiDocs: https://developers.google.com/youtube/player_parameters
 
 <div class="jumbotron" id="YouTubeBG" ytbg-id="{{site.data.me.youtubeVideo}}" ytbg-playback-rate=".5"></div>
 
-<div class="jumbotronHero">
-  
-  <header class="quoteDisplay">
-    <div class="fontBox" id="QuoteDisplayer">
-      <h1>{{site.data.quotes[0].text}}</h1>
-      <h3 class="who">{{site.data.quotes[0].who}}</h3>
+<div class="flex-kids-y fixed-fill">
+  <div class="flex-grow-1 flex-kids-y gap-2 flex-center">
+    <h2 class="white intro">{{ site.data.me.description }}</h2>
+    <div class="cta">
+      <a href="/projects" class="buttonOnDark">View Projects</a>
     </div>
-  </header>
-
-  <div class="actions">
-      <h3>{{ site.data.me.description }}</h3>
-      <div class="buttons">
-        <a href="/projects" class="buttonOnDark">Projects</a>
-        <a href="/resume/pretty" class="buttonOnDark">Resume</a>
-      </div>
   </div>
-
+  
+  <aside class="quoteDisplay flex-grow-0 padded-2 scrim-50">
+    <div class="fontBox" id="QuoteDisplayer">
+      <!-- Filled in with JS (script-quote-displayer) -->
+    </div>
+  </aside>
 </div>
 
 

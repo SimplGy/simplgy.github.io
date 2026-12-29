@@ -168,7 +168,7 @@ a.link:visited:hover
 
 // ------------------------------ A large panel that fills the height
 .jumbotron,
-.jumbotronHero
+.fixed-fill
   position: fixed
   height: 100%
   width: 100%
@@ -180,61 +180,59 @@ a.link:visited:hover
   background-color: $warmGray
   overflow: hidden
 
-.jumbotronHero
-  box-sizing: border-box
+.flex-kids-y
   display: flex
   flex-direction: column
-  padding-top: 40px // room for header+nav
-  padding-bottom: 10px
-  color: white
+
+.flex-grow-1
+  flex-grow: 1
+
+.flex-grow-0
+  flex-grow: 0
+
+.flex-center
   justify-content: center // main axis
   align-items: center // cross axis
   text-align: center
 
-  .quoteDisplay
-    flex: 20 1 0 // grow 20x as much as the actions area
-    min-height: 0
-  .actions
-    flex: 1 0 auto // don't shrink
-    margin-top: 20px
+.white.white
+  color: white
 
-  .quoteDisplay  
-    text-shadow: 1px 2px 0 $shade15, 10px 3px 20px $shade25, -10px 3px 20px $shade25
-    text-align: left
-    display: flex
-    flex-direction: column
-    justify-content: center
+.gap-2
+  gap: 20px
 
-    font-size: 100% // multiplier for the ems inside
-    +tablet
-      font-size: 70%
-    +phone
-      font-size: 55%
+.padded
+  padding: 10px
 
-    // ems relative to parent font-size
-    .fontBox
-      font-size: 3.3em
-      max-width: 23em
-      padding: 0 0.5em
-      overflow: auto
-    
-    h1
-      font-size: inherit
-      line-height: 1.5
-      +phone
-        line-height: 1.4
+.padded-2
+  padding: 20px
 
-    .who
-      color: $light70
-      border-top: 1px solid $light20
-      padding-top: 0.5em
-      margin-top: 0.5em
-      text-align: center
-      white-space: normal
-    
+.scrim-70
+  background: rgba(0,0,0,0.7)
 
-  h1, h3
+.scrim-50
+  background: rgba(0,0,0,0.5)
+
+.quoteDisplay  
+  color: white
+  text-align: left
+  min-height: 100px // to minimize layout shift
+
+  .who
+    color: $light70
+    border-top: 1px solid $light20
+    padding-top: 0.5em
+    margin-top: 0.5em
+    white-space: normal
+
+
+// -------------------------------------- Home / Landing Page
+.homePage
+  h1, h2, h3
     white-space: pre-line // use the line breaks in the content, and also wrap lines normally
+
+  .intro
+    line-height: 1.7
 
   h3
     text-shadow: 0 3px 30px $shade40, 5px 1px 10px $shade25, -5px 1px 10px $shade25
@@ -242,9 +240,6 @@ a.link:visited:hover
     // margin: 0 auto
     line-height: 1.5
     font-weight: normal
-
-  .buttonOnDark
-    margin: 10px
 
 
 
@@ -464,9 +459,9 @@ footer
   padding: 0 15px
   min-width: 40px
   color: white
-  background-color: $shade20
+  background-color: $shade50
   &:hover,
   &:focus
     text-decoration: none
-    background-color: $shade30
+    background-color: $shade80
     box-shadow: 0 0 3px 3px $light10

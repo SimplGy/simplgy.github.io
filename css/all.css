@@ -179,7 +179,7 @@ a.link:visited:hover {
   background: url("../gfx/monogram.png") no-repeat; }
 
 .jumbotron,
-.jumbotronHero {
+.fixed-fill {
   position: fixed;
   height: 100%;
   width: 100%;
@@ -191,61 +191,58 @@ a.link:visited:hover {
   background-color: #57534F;
   overflow: hidden; }
 
-.jumbotronHero {
-  box-sizing: border-box;
+.flex-kids-y {
   display: flex;
-  flex-direction: column;
-  padding-top: 40px;
-  padding-bottom: 10px;
-  color: white;
+  flex-direction: column; }
+
+.flex-grow-1 {
+  flex-grow: 1; }
+
+.flex-grow-0 {
+  flex-grow: 0; }
+
+.flex-center {
   justify-content: center;
   align-items: center;
   text-align: center; }
-  .jumbotronHero .quoteDisplay {
-    flex: 20 1 0;
-    min-height: 0; }
-  .jumbotronHero .actions {
-    flex: 1 0 auto;
-    margin-top: 20px; }
-  .jumbotronHero .quoteDisplay {
-    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.15), 10px 3px 20px rgba(0, 0, 0, 0.25), -10px 3px 20px rgba(0, 0, 0, 0.25);
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    font-size: 100%; }
-    @media (min-width: 604px) and (max-width: 1024px) {
-      .jumbotronHero .quoteDisplay {
-        font-size: 70%; } }
-    @media (max-width: 603px) {
-      .jumbotronHero .quoteDisplay {
-        font-size: 55%; } }
-    .jumbotronHero .quoteDisplay .fontBox {
-      font-size: 3.3em;
-      max-width: 23em;
-      padding: 0 0.5em;
-      overflow: auto; }
-    .jumbotronHero .quoteDisplay h1 {
-      font-size: inherit;
-      line-height: 1.5; }
-      @media (max-width: 603px) {
-        .jumbotronHero .quoteDisplay h1 {
-          line-height: 1.4; } }
-    .jumbotronHero .quoteDisplay .who {
-      color: rgba(255, 255, 255, 0.7);
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      padding-top: 0.5em;
-      margin-top: 0.5em;
-      text-align: center;
-      white-space: normal; }
-  .jumbotronHero h1, .jumbotronHero h3 {
-    white-space: pre-line; }
-  .jumbotronHero h3 {
-    text-shadow: 0 3px 30px rgba(0, 0, 0, 0.4), 5px 1px 10px rgba(0, 0, 0, 0.25), -5px 1px 10px rgba(0, 0, 0, 0.25);
-    line-height: 1.5;
-    font-weight: normal; }
-  .jumbotronHero .buttonOnDark {
-    margin: 10px; }
+
+.white.white {
+  color: white; }
+
+.gap-2 {
+  gap: 20px; }
+
+.padded {
+  padding: 10px; }
+
+.padded-2 {
+  padding: 20px; }
+
+.scrim-70 {
+  background: rgba(0, 0, 0, 0.7); }
+
+.scrim-50 {
+  background: rgba(0, 0, 0, 0.5); }
+
+.quoteDisplay {
+  color: white;
+  text-align: left;
+  min-height: 100px; }
+  .quoteDisplay .who {
+    color: rgba(255, 255, 255, 0.7);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 0.5em;
+    margin-top: 0.5em;
+    white-space: normal; }
+
+.homePage h1, .homePage h2, .homePage h3 {
+  white-space: pre-line; }
+.homePage .intro {
+  line-height: 1.7; }
+.homePage h3 {
+  text-shadow: 0 3px 30px rgba(0, 0, 0, 0.4), 5px 1px 10px rgba(0, 0, 0, 0.25), -5px 1px 10px rgba(0, 0, 0, 0.25);
+  line-height: 1.5;
+  font-weight: normal; }
 
 .ytbg-video {
   opacity: 1; }
@@ -277,6 +274,13 @@ a.link:visited:hover {
     @media (max-width: 603px) {
       .quotesPage blockquote p {
         font-size: 20px; } }
+
+.meadPage .content {
+  max-width: 800px;
+  padding: 0 10px;
+  margin: 0 auto; }
+.meadPage p {
+  margin-bottom: 1em; }
 
 .aboutPage .content {
   max-width: 800px;
@@ -421,10 +425,10 @@ footer {
   padding: 0 15px;
   min-width: 40px;
   color: white;
-  background-color: rgba(0, 0, 0, 0.2); }
+  background-color: rgba(0, 0, 0, 0.5); }
   .buttonOnDark:hover, .buttonOnDark:focus {
     text-decoration: none;
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: rgba(0, 0, 0, 0.8);
     box-shadow: 0 0 3px 3px rgba(255, 255, 255, 0.1); }
 
 @font-face {
