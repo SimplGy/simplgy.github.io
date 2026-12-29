@@ -1,7 +1,7 @@
 ---
 shortName: highlight-todays-date
 title: Highlight Todays Date
-summary: Obisdian Plugin: Identify and highlight the current date
+summary: "Obisdian Plugin: Identify and highlight the current date"
 colorName: purple
 mainImg: highlight-todays-date/dark-reading.png
 technologies:
