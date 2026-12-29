@@ -1,7 +1,7 @@
 ---
 shortName: quick-open-file
 title: Quick Open File
-summary: A Local-First PWA for Simply Opening a Text File From Dropbox
+summary: Open a Dropbox Text File (PWA)
 colorName: blue
 mainImg: quick-open-file/demo.gif
 technologies:
