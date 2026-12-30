@@ -420,6 +420,24 @@ footer
 .margin-bottom
   margin-bottom: 1rem
 
+// Pin an element to a corner of its positioned ancestor, so components never set their own outer position
+.pos-tr
+  position: absolute
+  top: 8px
+  right: 8px
+.pos-tl
+  position: absolute
+  top: 8px
+  left: 8px
+.pos-br
+  position: absolute
+  bottom: 8px
+  right: 8px
+.pos-bl
+  position: absolute
+  bottom: 8px
+  left: 8px
+
 
 // ----------------------------------------------- Content highlighted by filling up a full row
 .hero
@@ -476,12 +494,8 @@ footer
 
 
 // ----------------------------------------------- Obsidian lockup
-// A small black badge containing the Obsidian logo. Used on the project hero and the project list cards
+// A small black badge containing the Obsidian logo. Styles itself only - pair it with a position atom (e.g. pos-br) for placement
 .obsidianLockup
-  position: absolute
-  top: 8px
-  right: 8px
-  z-index: 1
   display: inline-flex
   align-items: center
   justify-content: center

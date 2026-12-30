@@ -84,6 +84,29 @@ Do this instead:
 }
 ```
 
+## CSS: style the element, not its outer position
+
+**Applies to:** stylesheets (`*.scss`, `*.css`, `*.sass`) only.
+
+A component's class styles the element itself and its own contents only. NEVER set its outer position from that block: no `position`, no `top`/`right`/`bottom`/`left`, no `z-index`, no outer `margin`. Where an element sits on the page is the parent's business, not the component's.
+
+Position from the outside with a **position atom** instead. The atoms live under `atoms` in `css/main.sass`: `.pos-tr`, `.pos-tl`, `.pos-br`, `.pos-bl` (absolutely positioned 8px off the named corner of the nearest positioned ancestor). Add a new atom there if you need a different placement, rather than putting position back into the component.
+
+Do **not** do this:
+
+```sass
+.obsidianLockup
+  position: absolute
+  right: 8px
+  bottom: 8px
+```
+
+Do this instead:
+
+```html
+<i class="obsidianLockup pos-br"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
+```
+
 ## README: keep it high-level
 
 **Applies to:** `README.md` only.
