@@ -95,7 +95,7 @@ Position from the outside with a **position atom** instead. The atoms live under
 Do **not** do this:
 
 ```sass
-.obsidianLockup
+.obsidian-lockup
   position: absolute
   right: 8px
   bottom: 8px
@@ -104,7 +104,7 @@ Do **not** do this:
 Do this instead:
 
 ```html
-<i class="obsidianLockup pos-br"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
+<i class="obsidian-lockup pos-br"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
 ```
 
 ## README: keep it high-level
