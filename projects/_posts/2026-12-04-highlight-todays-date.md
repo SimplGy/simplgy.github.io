@@ -14,6 +14,7 @@ links:
   url: https://community.obsidian.md/plugins/highlight-todays-date
 - title: GitHub Repo
   url: https://github.com/simplgy/obsidian-highlight-todays-date
+isObsidianPlugin: true
 ---
 
 An Obsidian plugin that highlights every occurrence of today's date in your notes, so the current day stands out in daily notes, task lists, logs, and meeting notes.
