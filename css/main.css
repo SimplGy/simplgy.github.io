@@ -457,7 +457,7 @@ footer {
     background-color: rgba(0, 0, 0, 0.8);
     box-shadow: 0 0 3px 3px rgba(255, 255, 255, 0.1); }
 
-.obsidianLockup {
+.obsidian-lockup {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -466,7 +466,7 @@ footer {
   border-radius: 6px;
   box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2); }
 
-.obsidianLockup img {
+.obsidian-lockup img {
   display: block;
   width: auto;
   height: 16px; }
