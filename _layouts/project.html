@@ -12,6 +12,7 @@ _comment: |
   * animation -- optional. should match the mainImg in size (use a screen capture). When the animation loads it fades to replace mainImg
   * mainImgBgColor -- customize the background behind your mainImg for the hero area
   * invertedTitle -- show white text in the hero area because you've chosen a dark background
+  * isObsidianPlugin -- mark the project as an Obsidian plugin (shows an Obsidian indication on the hero and the list card)
 ---
 {% assign project = page %}
 
@@ -26,6 +27,9 @@ _comment: |
       {% if project.animation %}
         <img class="animation" src="/projects/animation/{{ project.animation }}" alt="Main demo animation for {{ project.title }}">
         <span class="muted loadingMsg">Animation is Loading...</span>
+      {% endif %}
+      {% if project.isObsidianPlugin %}
+        <i class="obsidianLockup"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
       {% endif %}
     </div>
     <h1>{{ project.title }}</h1>

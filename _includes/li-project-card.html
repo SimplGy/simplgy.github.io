@@ -5,6 +5,9 @@
 
       <div class="image at1x" style="background-image: url('/projects/card/{{ project.shortName }}.jpg')"></div>
       <div class="image at2x" style="background-image: url('/projects/card/{{ project.shortName }}@2x.jpg')"></div>
+      {% if project.isObsidianPlugin %}
+        <i class="obsidianLockup"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
+      {% endif %}
 
     </figure>
 

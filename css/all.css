@@ -438,6 +438,24 @@ footer {
     background-color: rgba(0, 0, 0, 0.8);
     box-shadow: 0 0 3px 3px rgba(255, 255, 255, 0.1); }
 
+.obsidianLockup {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  background: black;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2); }
+
+.obsidianLockup img {
+  display: block;
+  width: auto;
+  height: 16px; }
+
 @font-face {
   font-family: "icomoon";
   src: url("fonts/icomoon.eot?-m6ioij");
