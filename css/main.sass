@@ -423,20 +423,20 @@ footer
 // Pin an element to a corner of its positioned ancestor, so components never set their own outer position
 .pos-tr
   position: absolute
-  top: 8px
-  right: 8px
+  top: 5px
+  right: 5px
 .pos-tl
   position: absolute
-  top: 8px
-  left: 8px
+  top: 5px
+  left: 5px
 .pos-br
   position: absolute
-  bottom: 8px
-  right: 8px
+  bottom: 5px
+  right: 5px
 .pos-bl
   position: absolute
-  bottom: 8px
-  left: 8px
+  bottom: 5px
+  left: 5px
 
 
 // ----------------------------------------------- Content highlighted by filling up a full row
@@ -502,6 +502,7 @@ footer
   background: black
   border-radius: 6px
   box-shadow: 0 1px 4px 0 $shade20
+  z-index: 1
 
 .obsidian-lockup img
   display: block
@@ -519,3 +520,23 @@ footer
 
 .obsidian-lockup.l img
   height: 28px
+
+// The purple stripe the lockup sits on top of. Drawn with ::after so it paints over whatever the element contains
+.obsidian-stripe::after
+  content: ''
+  position: absolute
+  top: 0
+  right: 0
+  bottom: 0
+  width: 8px
+  background: $obsidianBrandPurple
+  pointer-events: none
+
+.obsidian-stripe.s::after
+  width: 5px
+
+.obsidian-stripe.m::after
+  width: 10px
+
+.obsidian-stripe.l::after
+  width: 20px

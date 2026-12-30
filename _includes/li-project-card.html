@@ -1,12 +1,12 @@
 <li class="project card {{ project.colorName }}">
   <a href="{{project.url}}">
 
-    <figure>
+    <figure{% if project.isObsidianPlugin %} class="obsidian-stripe m"{% endif %}>
 
       <div class="image at1x" style="background-image: url('/projects/card/{{ project.shortName }}.jpg')"></div>
       <div class="image at2x" style="background-image: url('/projects/card/{{ project.shortName }}@2x.jpg')"></div>
       {% if project.isObsidianPlugin %}
-        <i class="obsidian-lockup s pos-br"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
+        <i class="obsidian-lockup s pos-br" title="Obsidian plugin"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
       {% endif %}
 
     </figure>

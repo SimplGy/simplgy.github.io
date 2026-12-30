@@ -22,14 +22,14 @@ _comment: |
   <div class="mainImgArea {% if project.invertedTitle %} invertedTitle{% endif %}"
        {% if project.mainImgBgColor %} style="background-color:{{ project.mainImgBgColor }};" {% endif %}
     >
-    <div class="imageWrapper {% if project.useIphoneFrame %}iphoneFrame{% endif %}">
+    <div class="imageWrapper {% if project.useIphoneFrame %}iphoneFrame{% endif %} {% if project.isObsidianPlugin %}obsidian-stripe l{% endif %}">
       <img class="mainImg" src="/projects/mainImg/{{ project.mainImg }}" alt="Main demo image for {{ project.title }}">
       {% if project.animation %}
         <img class="animation" src="/projects/animation/{{ project.animation }}" alt="Main demo animation for {{ project.title }}">
         <span class="muted loadingMsg">Animation is Loading...</span>
       {% endif %}
       {% if project.isObsidianPlugin %}
-        <i class="obsidian-lockup l pos-br"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
+        <i class="obsidian-lockup l pos-br" title="Obsidian plugin"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
       {% endif %}
     </div>
     <h1>{{ project.title }}</h1>
