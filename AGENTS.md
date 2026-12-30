@@ -104,7 +104,7 @@ Do **not** do this:
 Do this instead:
 
 ```html
-<i class="obsidian-lockup pos-br"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
+<i class="obsidian-lockup s pos-br"><img src="/gfx/obsidian-logo.svg" alt="Obsidian plugin"></i>
 ```
 
 ## README: keep it high-level

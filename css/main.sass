@@ -494,12 +494,11 @@ footer
 
 
 // ----------------------------------------------- Obsidian lockup
-// A small black badge containing the Obsidian logo. Styles itself only - pair it with a position atom (e.g. pos-br) for placement
+// A black badge containing the Obsidian logo. Styles itself only - pair it with a size (s or l) and a position atom (e.g. pos-br)
 .obsidian-lockup
   display: inline-flex
   align-items: center
   justify-content: center
-  padding: 6px 8px
   background: black
   border-radius: 6px
   box-shadow: 0 1px 4px 0 $shade20
@@ -507,4 +506,16 @@ footer
 .obsidian-lockup img
   display: block
   width: auto
+
+.obsidian-lockup.s
+  padding: 6px 8px
+
+.obsidian-lockup.s img
   height: 16px
+
+.obsidian-lockup.l
+  padding: 10px 12px
+  border-radius: 10px
+
+.obsidian-lockup.l img
+  height: 28px
